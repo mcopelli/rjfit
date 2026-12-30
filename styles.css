@@ -239,3 +239,13 @@ margin: 0;
 font-size: 14px;
 color: #6e6f71;
 }
+
+.notice {
+background: var(--pink-tint);
+border-bottom: 1px solid var(--pink);
+color: var(--text);
+text-align: center;
+padding: 8px 20px;
+font-size: 14px;
+font-weight: bold;
+}
