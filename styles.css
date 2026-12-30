@@ -214,6 +214,65 @@ border-radius: 10px;
 font-weight: bold;
 }
 
+iframe.video-frame {
+width: 100%;
+border: 0;
+box-sizing: border-box;
+}
+
+a.video-frame {
+text-decoration: underline;
+}
+
+.post img {
+max-width: 100%;
+height: auto;
+}
+
+.contact-form {
+display: flex;
+flex-direction: column;
+max-width: 520px;
+margin: 0 auto 30px;
+text-align: left;
+}
+
+.contact-form p {
+text-align: center;
+}
+
+.contact-form label {
+font-weight: bold;
+margin: 14px 0 4px;
+}
+
+.contact-form input, .contact-form select, .contact-form textarea {
+box-sizing: border-box;
+width: 100%;
+padding: 10px 12px;
+border: 1px solid #ccc;
+border-radius: 8px;
+background: white;
+font: inherit;
+}
+
+.contact-form textarea {
+resize: vertical;
+}
+
+.contact-form .honey {
+display: none;
+}
+
+.contact-form .button {
+align-self: center;
+margin-top: 22px;
+border: 0;
+font: inherit;
+font-weight: bold;
+cursor: pointer;
+}
+
 .videos h3 {
 margin: 12px 0 0;
 text-align: center;

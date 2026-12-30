@@ -1,0 +1,132 @@
+# Editing forms for Pages CMS (app.pagescms.org)
+media:
+  input: images
+  output: /images
+  categories: [image]
+  rename: safe
+
+content:
+  - name: site
+    label: Home page and settings
+    type: file
+    path: content/site.json
+    fields:
+      - { name: businessName, label: Business name, type: string, required: true }
+      - { name: email, label: Contact email, type: string, required: true }
+      - { name: logo, label: Logo, type: image, required: true }
+      - { name: pageTitle, label: Browser tab title, type: string }
+      - { name: searchDescription, label: Description shown in search results, type: text }
+      - name: notice
+        label: Top banner
+        type: object
+        fields:
+          - { name: show, label: Show the banner, type: boolean }
+          - { name: text, label: Banner text, type: string }
+      - name: hero
+        label: Top section
+        type: object
+        fields:
+          - { name: heading, label: Headline, type: string }
+          - { name: text, label: Text, type: text }
+          - { name: button, label: Button text, type: string }
+      - name: about
+        label: About
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: text, label: Text, type: text, description: Leave a blank line to start a new paragraph. }
+      - name: services
+        label: Services
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - name: items
+            label: Services
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Description, type: text }
+      - name: videos
+        label: Videos
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - name: items
+            label: Videos
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: url, label: YouTube or Vimeo link, type: string, description: Leave empty to show "Video coming soon". }
+      - name: contact
+        label: Contact section
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: text, label: Text, type: text }
+          - { name: button, label: Button text, type: string }
+      - name: form
+        label: Contact form
+        description: The form always asks for name and email. Answers are sent through Formspree.
+        type: object
+        fields:
+          - { name: show, label: Show the form, type: boolean }
+          - { name: endpoint, label: Formspree form address, type: string, description: "Looks like https://formspree.io/f/abcdwxyz. The form is hidden while this is empty." }
+          - { name: intro, label: Intro line, type: string }
+          - { name: button, label: Button text, type: string }
+          - name: questions
+            label: Questions
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{label}"
+            fields:
+              - { name: label, label: Question, type: string, required: true }
+              - { name: choices, label: Answer choices, type: string, list: true, description: Add choices to make a dropdown. Leave empty for a typed answer. }
+              - { name: long, label: Large answer box, type: boolean }
+              - { name: required, label: Must be answered, type: boolean }
+      - name: social
+        label: Social media links
+        description: Paste the full address. Leave one empty to hide it.
+        type: object
+        fields:
+          - { name: x, label: X, type: string }
+          - { name: facebook, label: Facebook, type: string }
+          - { name: instagram, label: Instagram, type: string }
+          - { name: tiktok, label: TikTok, type: string }
+      - name: blog
+        label: Blog page heading
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: intro, label: Intro line, type: string }
+
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: content/posts
+    format: json
+    filename: "{year}-{month}-{day}-{primary}.json"
+    view:
+      fields: [title, date]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date }
+      - name: body
+        label: Post
+        type: rich-text
+        options:
+          format: html
