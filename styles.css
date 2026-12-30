@@ -1,3 +1,14 @@
+/* Colors sampled from logo.png */
+:root {
+--gray: #58595b;
+--green: #2fd092;
+--pink: #fa6a92;
+--text: #333;
+--green-tint: #eefbf6;
+--pink-tint: #fff1f5;
+--heading-font: "Century Gothic", "Avenir Next", "Trebuchet MS", Arial, sans-serif;
+}
+
 html {
 scroll-behavior: smooth;
 }
@@ -5,7 +16,7 @@ scroll-behavior: smooth;
 body {
 margin: 0;
 font-family: Arial, sans-serif;
-color: #333;
+color: var(--text);
 line-height: 1.7;
 background: white;
 }
@@ -17,7 +28,7 @@ padding: 0 20px;
 }
 
 header {
-border-bottom: 1px solid #e8e2dd;
+border-bottom: 4px solid var(--green);
 }
 
 header .wrap {
@@ -26,21 +37,27 @@ flex-wrap: wrap;
 justify-content: space-between;
 align-items: center;
 gap: 10px;
-padding-top: 15px;
-padding-bottom: 15px;
+padding-top: 10px;
+padding-bottom: 10px;
 }
 
-.brand {
-color: #594638;
-font-size: 20px;
-font-weight: bold;
-text-decoration: none;
+.brand img {
+display: block;
+height: 90px;
+width: auto;
 }
 
 nav a {
-color: #594638;
+color: var(--gray);
+font-family: var(--heading-font);
+font-weight: bold;
 text-decoration: none;
 margin-right: 18px;
+border-bottom: 2px solid transparent;
+}
+
+nav a:hover {
+border-bottom-color: var(--pink);
 }
 
 nav a:last-child {
@@ -48,7 +65,8 @@ margin-right: 0;
 }
 
 h1, h2, h3 {
-color: #594638;
+color: var(--gray);
+font-family: var(--heading-font);
 line-height: 1.3;
 }
 
@@ -63,6 +81,16 @@ font-size: 30px;
 margin: 0 0 30px;
 }
 
+h2::after {
+content: "";
+display: block;
+width: 60px;
+height: 4px;
+margin: 10px auto 0;
+border-radius: 2px;
+background: var(--pink);
+}
+
 h3 {
 margin-top: 0;
 }
@@ -71,8 +99,13 @@ section {
 padding: 55px 0;
 }
 
-.hero, .contact {
-background: #f7f4f1;
+.hero {
+background: var(--green-tint);
+text-align: center;
+}
+
+.contact {
+background: var(--pink-tint);
 text-align: center;
 }
 
@@ -89,12 +122,13 @@ text-align: center;
 margin-bottom: 0;
 }
 
+/* Dark text keeps the bright green readable */
 .button {
 display: inline-block;
-background: #594638;
-color: white;
-padding: 13px 25px;
-border-radius: 6px;
+background: var(--green);
+color: #1f2421;
+padding: 13px 28px;
+border-radius: 30px;
 text-decoration: none;
 font-weight: bold;
 }
@@ -105,10 +139,16 @@ grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 gap: 20px;
 }
 
-.service-card {
-background: #f7f4f1;
+.service-card, .post {
+background: white;
+border: 1px solid #e6e6e6;
+border-top: 5px solid var(--green);
 border-radius: 10px;
 padding: 25px;
+}
+
+.service-card:nth-child(even), .post:nth-of-type(even) {
+border-top-color: var(--pink);
 }
 
 #services .service-card:last-child {
@@ -134,10 +174,11 @@ padding: 0;
 display: flex;
 align-items: center;
 gap: 8px;
-border: 2px solid #594638;
+background: white;
+border: 2px solid var(--pink);
 border-radius: 30px;
 padding: 8px 18px;
-color: #594638;
+color: var(--gray);
 text-decoration: none;
 font-weight: bold;
 }
@@ -145,11 +186,7 @@ font-weight: bold;
 .social svg {
 width: 18px;
 height: 18px;
-fill: none;
-stroke: currentColor;
-stroke-width: 2;
-stroke-linecap: round;
-stroke-linejoin: round;
+fill: currentColor;
 }
 
 .button:hover, .social a:hover {
@@ -157,7 +194,8 @@ opacity: 0.8;
 }
 
 footer {
-background: #594638;
+background: var(--gray);
+border-top: 4px solid var(--pink);
 color: white;
 text-align: center;
 padding: 25px 20px;
@@ -169,7 +207,8 @@ display: flex;
 align-items: center;
 justify-content: center;
 aspect-ratio: 16 / 9;
-background: #594638;
+background: var(--gray);
+border-bottom: 5px solid var(--green);
 color: white;
 border-radius: 10px;
 font-weight: bold;
@@ -187,9 +226,6 @@ margin: 0 0 30px;
 }
 
 .post {
-background: #f7f4f1;
-border-radius: 10px;
-padding: 25px;
 max-width: 750px;
 margin: 0 auto 20px;
 }
@@ -201,5 +237,5 @@ margin-bottom: 0;
 .post-date {
 margin: 0;
 font-size: 14px;
-color: #776b62;
+color: #6e6f71;
 }
